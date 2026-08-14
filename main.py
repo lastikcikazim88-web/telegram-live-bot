@@ -1,18 +1,16 @@
-import os
-from telegram import Update
-from telegram.ext import Application, CommandHandler, ContextTypes
+import subprocess
 
-async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text("Bot aktif ✅")
+SOURCE = "https://cph-p2p-msl.akamaized.net/hls/live/2000341/test/master.m3u8"
 
-def main():
-    token = os.environ["BOT_TOKEN"]
+cmd = [
+    "ffmpeg",
+    "-i", SOURCE,
+    "-t", "10",
+    "-f", "null",
+    "-"
+]
 
-    app = Application.builder().token(token).build()
-    app.add_handler(CommandHandler("start", start))
+result = subprocess.run(cmd, capture_output=True, text=True)
 
-    print("BOT AKTIF")
-    app.run_polling()
-
-if __name__ == "__main__":
-    main()
+print("FFMPEG ÇIKIŞ KODU:", result.returncode)
+print(result.stderr[-3000:])
