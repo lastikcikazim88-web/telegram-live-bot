@@ -10,4 +10,7 @@ async def main():
 
     print(f"BOT AKTIF: @{me.username}")
 
+    while True:
+        await asyncio.sleep(60)
+
 asyncio.run(main())
