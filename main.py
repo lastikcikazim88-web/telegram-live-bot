@@ -1,16 +1,18 @@
 import os
-import asyncio
-from telegram import Bot
+from telegram import Update
+from telegram.ext import Application, CommandHandler, ContextTypes
 
-async def main():
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("Bot aktif ✅")
+
+def main():
     token = os.environ["BOT_TOKEN"]
 
-    bot = Bot(token)
-    me = await bot.get_me()
+    app = Application.builder().token(token).build()
+    app.add_handler(CommandHandler("start", start))
 
-    print(f"BOT AKTIF: @{me.username}")
+    print("BOT AKTIF")
+    app.run_polling()
 
-    while True:
-        await asyncio.sleep(60)
-
-asyncio.run(main())
+if __name__ == "__main__":
+    main()
